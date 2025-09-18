@@ -1,8 +1,8 @@
 <script>
   import Todo from './Todo.svelte';
 
-  let todos = [];
-  let newTask = "";
+  let todos = $state([]);
+  let newTask = $state("");
 
   function addTask() {
     if (newTask.trim() === "") return;
@@ -79,14 +79,21 @@
 <main>
   <h1>Todo List 📝</h1>
 
+    <!-- 
+    bind:value={newTask}
+    Two-way binding (ligação de mão dupla) entre o valor do campo <input> e a variável newTask.
+    Isso significa:
+    Se o usuário digitar algo no input, newTask é atualizado automaticamente.
+    Se o código mudar newTask, o campo <input> também muda automaticamente. 
+    -->
   <div class="input-area">
     <input
       type="text"
       placeholder="Digite sua tarefa..."
       bind:value={newTask}
-      on:keydown={handleKey}
+      onkeydown={handleKey}
     />
-    <button class="add" on:click={addTask}>Adicionar</button>
+    <button class="add" onclick={addTask}>Adicionar</button>
   </div>
 
   {#each todos as task (task.id)}

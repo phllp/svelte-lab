@@ -1,7 +1,5 @@
 <script>
-    export let task;
-    export let toggle;
-    export let remove;
+  let { task, toggle, remove } = $props();
   </script>
   
   <style>
@@ -48,8 +46,8 @@
   </style>
   
   <div class="todo">
-    <input type="checkbox" checked={task.done} on:change={() => toggle(task.id)} />
+    <input type="checkbox" checked={task.done} onchange={() => toggle(task.id)} />
     <span class="text" class:done={task.done}>{task.text}</span>
-    <button on:click={() => remove(task.id)}>Excluir</button>
+    <button onclick={() => remove(task.id)}>Excluir</button>
   </div>
   
